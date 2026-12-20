@@ -6,8 +6,9 @@
     { "repo": "DnD-online", "url": "https://dnd-online.wasmer.app" },
     { "repo": "dashboard", "url": "https://iriax72.github.io/dashboard"},
     { "repo": "rogue-lite", "url": "https://rogue-lite.wasmer.app" },
-    { "repo": "revise", "url": "https://revise.wasmer.app" },
+    { "repo": "revise", "title": "Révise", "url": "https://revise.wasmer.app" },
     { "repo": "github-profiles", "url": "https://github-profiles.wasmer.app/" },
-    { "repo": "secret-santa", "url": "https://iriax72.github.io/secret-santa/" }
+    { "repo": "jeu-de-la-vie", "title": "Le Jeu de la vie", "url": "https://iriax72.github.io/jeu-de-la-vie/" },
+    { "repo": "secret-santa", "title": "Secret Santa", "url": "https://iriax72.github.io/secret-santa/" }
   ]
 }
