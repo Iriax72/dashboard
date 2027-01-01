@@ -35,7 +35,7 @@ Un fichier = un langage.
 {
   "username": "ton-pseudo-github",
   "projects": [
-    { "repo": "nom-du-depot", "url": "https://mon-site.com" },
+    { "repo": "nom-du-depot", "url": "https://mon-site.com", "finished": false },
     { "repo": "autre-depot", "url": "", "title": "Titre personnalisé (optionnel)" }
   ]
 }
@@ -44,6 +44,7 @@ Un fichier = un langage.
 - `repo` : nom exact du dépôt GitHub (public)
 - `url` : adresse du site déployé, ou `""` s'il n'y en a pas
 - `title` : nom affiché à la place du nom du dépôt (optionnel)
+- `finished` : indique si le projet est terminé (`true` par défaut)
 
 ## Déploiement
 

@@ -67,11 +67,17 @@ function renderList() {
       el("span", "dot" + (p.url ? " live" : "")),
       projectIcon(p),
       el("span", "project-name", p.title || p.repo),
+      completionFlag(p.finished ?? true),
     );
     b.append(name, el("span", "sub", p.url ? "En ligne" : "Pas de déploiement"));
     b.addEventListener("click", () => { location.hash = encodeURIComponent(p.repo); });
     return b;
   }));
+}
+
+function completionFlag(finished) {
+  const label = finished ? "Terminé" : "En cours";
+  return el("span", `completion ${finished ? "finished" : "unfinished"}`, label);
 }
 
 function projectIcon(project) {
