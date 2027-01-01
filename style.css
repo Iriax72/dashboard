@@ -79,6 +79,9 @@ main { overflow-y: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem); outline: none; 
 /* Fiche */
 .hint { color: var(--muted); max-width: 40ch; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.project-title { display: flex; align-items: center; gap: .75rem; }
+.detail-project-icon { width: 3rem; height: 3rem; }
+.detail-project-icon .project-icon-fallback { font-size: 1.5rem; }
 .head h2 { font-size: 2rem; font-weight: 700; overflow-wrap: anywhere; }
 .desc { color: var(--muted); margin: .25rem 0 0; }
 .facts { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .75rem 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .9rem; }
@@ -151,6 +154,8 @@ main { overflow-y: auto; padding: 1.5rem clamp(1rem, 4vw, 3rem); outline: none; 
   body.view-detail .owner { display: none; }
   .topbar { padding: .6rem 1rem; padding-top: max(.6rem, env(safe-area-inset-top)); }
   .head h2 { font-size: 1.6rem; }
+  .detail-project-icon { width: 2.5rem; height: 2.5rem; }
+  .detail-project-icon .project-icon-fallback { font-size: 1.25rem; }
   .actions { width: 100%; }
   .actions .btn { flex: 1; }
 }

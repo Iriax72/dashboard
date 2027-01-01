@@ -157,7 +157,11 @@ async function showProject(p) {
   const ghUrl = `https://github.com/${config.username}/${p.repo}`;
 
   const left = el("div");
-  left.append(el("h2", "", p.title || p.repo));
+  const title = el("div", "project-title");
+  const icon = projectIcon(p);
+  icon.classList.add("detail-project-icon");
+  title.append(icon, el("h2", "", p.title || p.repo));
+  left.append(title);
   if (info?.description) left.append(el("p", "desc", info.description));
   if (info) {
     const ul = el("ul", "facts");
