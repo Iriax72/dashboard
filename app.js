@@ -63,11 +63,68 @@ function renderList() {
     b.type = "button";
     b.dataset.repo = p.repo;
     const name = el("span", "name");
-    name.append(el("span", "dot" + (p.url ? " live" : "")), el("span", "", p.title || p.repo));
+    name.append(
+      el("span", "dot" + (p.url ? " live" : "")),
+      projectIcon(p),
+      el("span", "project-name", p.title || p.repo),
+    );
     b.append(name, el("span", "sub", p.url ? "En ligne" : "Pas de déploiement"));
     b.addEventListener("click", () => { location.hash = encodeURIComponent(p.repo); });
     return b;
   }));
+}
+
+function projectIcon(project) {
+  const title = project.title || project.repo;
+  const icon = el("span", "project-icon");
+  icon.setAttribute("aria-hidden", "true");
+  const fallback = el("span", "project-icon-fallback", Array.from(title)[0] || "?");
+  let hue = 0;
+  for (const char of title) hue = (hue * 31 + char.codePointAt(0)) % 360;
+  fallback.style.setProperty("--icon-hue", hue);
+  icon.append(fallback);
+
+  if (project.url) {
+    findSiteIcon(project.url).then((iconUrl) => {
+      if (iconUrl) {
+        const image = el("img", "project-icon-image");
+        image.src = iconUrl;
+        image.alt = "";
+        image.setAttribute("aria-hidden", "true");
+        image.addEventListener("load", () => icon.classList.add("has-icon"));
+        icon.append(image);
+      }
+    });
+  }
+  return icon;
+}
+
+async function findSiteIcon(siteUrl) {
+  let pageUrl;
+  try {
+    const response = await fetch(siteUrl);
+    pageUrl = response.url || siteUrl;
+    if (response.ok) {
+      const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+      const links = Array.from(doc.querySelectorAll("link[rel][href]"))
+        .filter((link) => /(^|\s)(icon|favicon|apple-touch-icon(?:-precomposed)?)(\s|$)/i.test(link.rel))
+        .sort((a, b) =>
+          Number(!a.rel.toLowerCase().split(/\s+/).includes("icon"))
+          - Number(!b.rel.toLowerCase().split(/\s+/).includes("icon")));
+      for (const link of links) {
+        try {
+          const url = new URL(link.getAttribute("href"), pageUrl);
+          if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+        } catch { /* Ignore malformed icon links and try the next one. */ }
+      }
+    }
+  } catch { /* Cross-origin restrictions or network errors skip HTML discovery. */ }
+
+  try {
+    return new URL("/favicon.ico", pageUrl || siteUrl).href;
+  } catch {
+    return null;
+  }
 }
 
 async function loadRepoInfos() {
