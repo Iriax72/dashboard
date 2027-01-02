@@ -166,7 +166,7 @@ async function showProject(p) {
   const title = el("div", "project-title");
   const icon = projectIcon(p);
   icon.classList.add("detail-project-icon");
-  title.append(icon, el("h2", "", p.title || p.repo));
+  title.append(icon, el("h2", "", p.title || p.repo), completionFlag(p.finished ?? true));
   left.append(title);
   if (info?.description) left.append(el("p", "desc", info.description));
   if (info) {

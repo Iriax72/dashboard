@@ -7,7 +7,8 @@ Petit dashboard qui liste mes projets web. Pour chacun, on peut consulter son RE
 
 ## Fonctionnalités
 
-- Liste des projets avec indicateur « en ligne » / « pas de déploiement »
+- Liste des projets avec indicateur « en ligne » / « pas de déploiement » et état d’avancement
+- État d’avancement visible à droite dans la liste et sur la fiche du projet sélectionné
 - Fiche projet : description, langage, étoiles, date de dernière mise à jour
 - README affiché directement dans la page (images et liens relatifs corrigés)
 - Boutons « Ouvrir le site » et « Voir sur GitHub »
